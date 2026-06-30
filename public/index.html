@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenClaw Workflow Scout</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="app-shell">
+      <nav class="topbar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>OpenClaw Workflow Scout</span>
+        </div>
+        <a class="nav-link" href="#demo">Try demo</a>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Qwen3.6 Plus via OpenRouter</p>
+          <h1>Find practical AI-agent workflows before teams spend time building them.</h1>
+          <p class="subheadline">
+            A lightweight internal assistant concept for Elchai Group that turns rough workflow problems into structured automation briefs, risk notes, and pilot recommendations.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#demo">Run workflow scout</a>
+            <a class="secondary-button" href="#recommendation">View recommendation</a>
+          </div>
+        </div>
+        <div class="workflow-visual" aria-label="Workflow from intake to recommendation">
+          <div class="signal-grid" aria-hidden="true"></div>
+          <div class="flow-node active">
+            <span>1</span>
+            <strong>Workflow intake</strong>
+            <small>Department, pain point, tools</small>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-node">
+            <span>2</span>
+            <strong>Qwen analysis</strong>
+            <small>Draft steps, risks, metrics</small>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-node">
+            <span>3</span>
+            <strong>Human review</strong>
+            <small>Approve limited pilot</small>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="section two-column">
+        <div>
+          <p class="eyebrow">Problem</p>
+          <h2>Automation ideas often arrive as vague requests.</h2>
+          <p>
+            Teams may know a process feels slow, but not whether it is safe, valuable, or realistic to automate. That creates delays between Operations, Product, IT, and Engineering.
+          </p>
+        </div>
+        <div>
+          <p class="eyebrow">Solution</p>
+          <h2>Use an AI model as a first-pass workflow analyst.</h2>
+          <p>
+            Qwen3.6 Plus can draft an automation brief through OpenRouter, helping a reviewer compare value, integration effort, privacy risk, and reliability before building.
+          </p>
+        </div>
+      </section>
+
+      <section class="section benefits" aria-labelledby="benefits-heading">
+        <p class="eyebrow">Three benefits</p>
+        <h2 id="benefits-heading">Built for practical internal review</h2>
+        <div class="benefit-grid">
+          <article>
+            <span class="icon">01</span>
+            <h3>Faster triage</h3>
+            <p>Convert scattered notes into a consistent brief that a manager or engineer can review.</p>
+          </article>
+          <article>
+            <span class="icon">02</span>
+            <h3>Risk visibility</h3>
+            <p>Flag privacy, security, accuracy, and integration concerns before sensitive systems are connected.</p>
+          </article>
+          <article>
+            <span class="icon">03</span>
+            <h3>Clear pilots</h3>
+            <p>Define a small test, success metrics, and human approval gates for each automation idea.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section demo-section" id="demo">
+        <div class="demo-copy">
+          <p class="eyebrow">Workflow demo</p>
+          <h2>Generate a pilot brief</h2>
+          <p>
+            With an OpenRouter key, this calls <strong>qwen/qwen3.6-plus</strong>. Without a key, it returns a local sample so the concept remains reviewable.
+          </p>
+        </div>
+
+        <div class="workspace">
+          <form id="scout-form" class="control-panel">
+            <label>
+              Department
+              <select name="department">
+                <option value="operations">Operations</option>
+                <option value="engineering">Engineering</option>
+                <option value="infrastructure">IT / Infrastructure</option>
+                <option value="product">Product</option>
+                <option value="finance">Finance</option>
+                <option value="strategy">Strategy</option>
+              </select>
+            </label>
+
+            <label>
+              Workflow pain point
+              <textarea name="painPoint" rows="5">Manual vendor onboarding requires repeated email follow-ups, spreadsheet checks, and status updates across teams.</textarea>
+            </label>
+
+            <label>
+              Data sensitivity
+              <select name="sensitivity">
+                <option value="non-sensitive sample data">Non-sensitive sample data</option>
+                <option value="internal business process data">Internal business process data</option>
+                <option value="client confidential data">Client confidential data</option>
+              </select>
+            </label>
+
+            <label>
+              Current tools
+              <input name="currentTools" value="Email, spreadsheets, shared folders">
+            </label>
+
+            <button type="submit">Generate recommendation</button>
+          </form>
+
+          <section class="result-panel" aria-live="polite" aria-label="AI recommendation result">
+            <div class="result-status" id="status">Ready</div>
+            <h3 id="result-title">Automation Intake and Risk Triage</h3>
+            <p id="result-summary">Submit the form to generate a structured pilot brief.</p>
+            <div class="result-columns">
+              <div>
+                <h4>Steps</h4>
+                <ul id="steps"></ul>
+              </div>
+              <div>
+                <h4>Controls</h4>
+                <ul id="controls"></ul>
+              </div>
+            </div>
+            <div class="recommendation" id="recommendation">
+              <span>Final recommendation</span>
+              <strong id="final-recommendation">Use only for limited internal testing with non-sensitive data and human review.</strong>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section use-case">
+        <p class="eyebrow">Use case for Elchai Group</p>
+        <h2>Department teams can submit process problems and receive a first-pass AI automation brief.</h2>
+        <p>
+          Engineering and IT can use the brief to estimate feasibility. Product and Strategy can compare business value. Operations and Finance can identify repetitive workflows that may benefit from careful automation.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Prototype submission for the AI Agent & OpenClaw Research Intern assessment.</p>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
